@@ -28,12 +28,18 @@ class MainActivity : AppCompatActivity() {
         val txtResult = findViewById<TextView>(R.id.txtResult)
 
         val randomNumber = (1..100).random()
+        var guessCount = 0
+
+
+
         btnGuess.setOnClickListener {
             val userInput = edtNum.text.toString().toIntOrNull()
 
             if (userInput == null) {
                 txtResult.text = "Please enter your guess "
-            } else if (userInput < randomNumber) {
+            } else
+                guessCount++
+              if (userInput <= 5 && userInput != randomNumber) {
                 txtResult.text = "Ahh just missed it! Aim higher next time."
             } else if (userInput > randomNumber) {
                 txtResult.text = "Oh no you're way off ! Aim lower next time."
